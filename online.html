@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#240c10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="منچ">
+<title>منچ | MANCH</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  position: fixed; inset: 0;
+  overflow: hidden; background: #240c10; color: #f6ead2;
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  touch-action: none; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+#canvas {
+  display: block; position: fixed !important; left: 0 !important; top: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  outline: none;
+}
+#loading {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 24px;
+  background:
+    radial-gradient(900px 600px at 88% -10%, rgba(232, 184, 75, .2), transparent 60%),
+    radial-gradient(800px 600px at 8% 110%, rgba(176, 33, 47, .28), transparent 60%),
+    #240c10;
+  transition: opacity .5s ease;
+}
+#loading.done { opacity: 0; pointer-events: none; }
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.title {
+  font-size: 58px; font-weight: 900; line-height: 1.1;
+  background: linear-gradient(90deg, #f7d98a, #e8b84b 55%, #b0212f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { font-size: 18px; font-weight: 700; letter-spacing: 6px; color: #c9b08a; }
+.bar { width: min(70vw, 300px); height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+#bar { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #f7d98a, #e8b84b); transition: width .25s ease; }
+#loading-status { font-size: 15px; font-weight: 600; color: #c9b08a; }
+#notice {
+  display: none; max-width: min(90vw, 440px); padding: 12px 16px; border-radius: 14px;
+  background: rgba(255, 107, 157, .12); border: 1px solid rgba(255, 107, 157, .35);
+  color: #ffd0e0; font-size: 13px; line-height: 1.7; text-align: center;
+  word-break: break-word; direction: ltr;
+}
+#loading.error #bar { background: #ff6b9d; }
+noscript { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; background: #240c10; z-index: 20; }
+#rotate {
+  display: none; position: fixed; inset: 0; z-index: 40;
+  align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  padding: 24px; text-align: center; background: #240c10; color: #f7ead0;
+  font-size: 20px; font-weight: 700; line-height: 1.8;
+}
+#rotate .ic { width: 52px; height: 52px; border: 4px solid #e8b84b; border-radius: 12px; animation: rot 1.8s ease-in-out infinite; }
+#rotate .hint { font-size: 14px; font-weight: 500; color: #c9b08a; }
+@keyframes rot { 0%, 20% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  #rotate { display: flex; }
+  #canvas { visibility: hidden; }
+}
+</style>
+</head>
+<body>
+<canvas id="canvas">مرورگر شما از canvas پشتیبانی نمی‌کند.</canvas>
+<div id="rotate"><div class="ic"></div><div>گوشی را عمودی بگیرید</div><div class="hint">منچ برای گوشی عمودی طراحی شده است</div></div>
+<div id="loading">
+  <div class="brand"><span class="title">منچ</span><span class="sub" dir="ltr">MANCH</span></div>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="loading-status">در حال بارگذاری…</div>
+  <div id="notice"></div>
+</div>
+<noscript>برای اجرای بازی باید جاوااسکریپت مرورگر فعال باشد.</noscript>
+<script src="/web/index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1050636,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const WASM_PARTS = ["/web/wasm/part00.bin","/web/wasm/part01.bin","/web/wasm/part02.bin","/web/wasm/part03.bin","/web/wasm/part04.bin","/web/wasm/part05.bin","/web/wasm/part06.bin","/web/wasm/part07.bin","/web/wasm/part08.bin","/web/wasm/part09.bin","/web/wasm/part10.bin","/web/wasm/part11.bin"];
+const PCK_PARTS = ["/web/pck/part00.bin","/web/pck/part01.bin"];
+(function () {
+  function fitToScreen() {
+    if (navigator.maxTouchPoints > 0 && screen.width > 0 && window.innerWidth > screen.width * 1.2) {
+      document.documentElement.style.zoom = String(screen.width / window.innerWidth);
+    }
+  }
+  fitToScreen();
+  window.addEventListener('resize', fitToScreen);
+  window.addEventListener('orientationchange', function () { setTimeout(fitToScreen, 120); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () { window.dispatchEvent(new Event('resize')); });
+  }
+})();
+(async function () {
+  const loadingEl = document.getElementById('loading');
+  const barEl = document.getElementById('bar');
+  const statusEl = document.getElementById('loading-status');
+  const noticeEl = document.getElementById('notice');
+
+  function setProgress(frac) {
+    barEl.style.width = Math.max(0, Math.min(1, frac)) * 100 + '%';
+  }
+  function fail(err) {
+    console.error(err);
+    loadingEl.classList.add('error');
+    statusEl.textContent = 'بارگذاری بازی با خطا مواجه شد';
+    noticeEl.textContent = (err && err.message) ? err.message : String(err);
+    noticeEl.style.display = 'block';
+  }
+  async function gunzip(bytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('مرورگر شما از DecompressionStream پشتیبانی نمی‌کند. لطفاً از Chrome، Edge یا Safari جدید استفاده کنید.');
+    }
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function fetchParts(parts, onChunk) {
+    const chunks = [];
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const res = await fetch(parts[i]);
+      if (!res.ok) throw new Error('خطا در دریافت فایل بازی (' + res.status + ')');
+      const buf = new Uint8Array(await res.arrayBuffer());
+      chunks.push(buf);
+      total += buf.length;
+      onChunk(total);
+    }
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const c of chunks) {
+      out.set(c, off);
+      off += c.length;
+    }
+    return out;
+  }
+  try {
+    const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+    if (missing.length !== 0) {
+      throw new Error('مرورگر شما قابلیت‌های لازم را ندارد: ' + missing.join('، '));
+    }
+
+    statusEl.textContent = 'در حال آماده‌سازی…';
+    await new Promise((r) => setTimeout(r, 30));
+
+    const estTotal = 11.5 * 1024 * 1024;
+    let loaded = 0;
+    const bump = (n) => {
+      loaded += n;
+      setProgress(0.05 + 0.65 * Math.min(1, loaded / estTotal));
+    };
+    const wasmGzBytes = await fetchParts(WASM_PARTS, bump);
+    const pckGzBytes = await fetchParts(PCK_PARTS, bump);
+    setProgress(0.72);
+    statusEl.textContent = 'در حال آماده‌سازی…';
+    const wasmBytes = await gunzip(wasmGzBytes);
+    const pckBytes = await gunzip(pckGzBytes);
+    setProgress(0.8);
+
+    GODOT_CONFIG.fileSizes = { 'index.pck': pckBytes.length, 'index.wasm': wasmBytes.length };
+
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (url === 'index.wasm' || url.endsWith('/index.wasm')) {
+        return Promise.resolve(new Response(wasmBytes, { headers: { 'content-type': 'application/wasm', 'content-length': String(wasmBytes.length) } }));
+      }
+      if (url === 'index.pck' || url.endsWith('/index.pck')) {
+        return Promise.resolve(new Response(pckBytes, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(pckBytes.length) } }));
+      }
+      return origFetch(input, init);
+    };
+
+    const engine = new Engine(GODOT_CONFIG);
+    const origGetModuleConfig = engine.config.getModuleConfig.bind(engine.config);
+    engine.config.getModuleConfig = function (loadPath, response) {
+      const cfg = origGetModuleConfig(loadPath, response);
+      const origLocate = cfg.locateFile;
+      cfg.locateFile = function (path) {
+        if (path.endsWith('.audio.position.worklet.js')) return '/web/posworklet.js';
+        if (path.endsWith('.audio.worklet.js')) return '/web/worklet.js';
+        return origLocate ? origLocate(path) : path;
+      };
+      return cfg;
+    };
+
+    statusEl.textContent = 'در حال بارگذاری موتور بازی…';
+    await engine.startGame({
+      onProgress: function (current, total) {
+        if (current > 0 && total > 0) {
+          setProgress(0.8 + 0.2 * (current / total));
+        }
+      }
+    });
+    setProgress(1);
+    statusEl.textContent = 'آماده!';
+    await new Promise((r) => setTimeout(r, 120));
+    loadingEl.classList.add('done');
+    setTimeout(() => { loadingEl.remove(); }, 600);
+  } catch (err) {
+    fail(err);
+  }
+})();
+</script>
+<script>
+if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

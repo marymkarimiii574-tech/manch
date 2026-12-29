@@ -1,0 +1,12 @@
+{
+  "name": "manch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منچ — بازی تخته‌ای ایرانی (آفلاین و آنلاین)",
+  "scripts": {
+    "start": "node server/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
